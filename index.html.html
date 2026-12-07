@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ネットワーク探検ラボ</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d32;--panel2:#192640;--line:#2b3b5c;--text:#edf4ff;--muted:#9eb0ce;--cyan:#58e1e8;--violet:#9a8cff;--green:#5be0a0;--red:#ff7188;--gold:#ffd36e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#18274a 0,#0b1020 55%);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101b;font-size:23px;font-weight:900}
+h1{font-size:22px;margin:0}small,.muted{color:var(--muted)}.pill{border:1px solid var(--line);background:#101a2d;border-radius:99px;padding:7px 12px;color:var(--cyan);font-size:13px}
+.hero{margin:24px 0;padding:25px;border:1px solid #31476c;border-radius:22px;background:linear-gradient(115deg,#172747,#1c2041 75%,#24204b);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.hero h2{font-size:clamp(23px,4vw,34px);line-height:1.25;margin:8px 0}.hero p{color:#b9c9e4;max-width:650px;margin:0}.level{min-width:150px}
+.progress{height:8px;background:#293652;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.stat{background:#111b30;border:1px solid var(--line);padding:8px 12px;border-radius:12px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 12px}.sectionhead h3{margin:0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:linear-gradient(180deg,#17233b,#121b2e);border:1px solid var(--line);border-radius:17px;padding:17px;cursor:pointer;transition:.15s}.card:hover{transform:translateY(-3px);border-color:var(--cyan)}.card .emoji{font-size:27px}.card h4{margin:8px 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.card .meta{display:flex;justify-content:space-between;margin-top:14px;color:#8fa4c5;font-size:12px}
+.main{display:grid;grid-template-columns:1.3fr .7fr;gap:15px;margin-top:18px}.panel{background:#121b2e;border:1px solid var(--line);border-radius:18px;padding:20px}.panel h3{margin:0 0 12px}.topology{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#0d1628;border:1px solid #253653;border-radius:15px;padding:20px;margin:12px 0}
+.node{border:1px solid #385276;border-radius:13px;padding:12px;text-align:center;background:#16243b;min-width:92px}.node b{display:block;font-size:22px}.arrow{color:var(--cyan);font-size:22px}
+button{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(120deg,var(--cyan),#8ccfff);color:#07131e}
+button.secondary{background:#23324d;color:#dce8ff;border:1px solid #3a4e70}button.option{display:block;width:100%;text-align:left;background:#17243b;color:#eaf2ff;border:1px solid #304563;margin:9px 0;font-weight:500}button.option:hover{border-color:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}
+.q{font-size:18px;font-weight:700;margin:12px 0}.feedback{padding:13px;border-radius:12px;margin:12px 0;background:#17263a;border:1px solid var(--line)}.feedback.good{border-color:#2f9d75;color:#a5f2cb}.feedback.bad{border-color:#b64c65;color:#ffc0ca}
+input{width:100%;background:#0c1526;border:1px solid #344765;border-radius:10px;color:white;padding:12px;font:inherit;margin:5px 0 12px}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.level{width:100%}}
+@media(max-width:440px){.wrap{padding:14px}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.panel{padding:15px}.top .pill{font-size:12px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">⌁</div><div><h1>ネットワーク探検ラボ</h1><small>NETWORK QUEST · 学んで、試して、つなげよう</small></div></div><span class="pill">● 学習モード</span></header>
+<section class="hero"><div><span class="pill">YOUR NETWORK JOURNEY</span><h2>ネットワークの世界を<br>攻略しよう。</h2><p>IP・経路・DNS・Firewall。パケットの旅を体験しながら、通信の仕組みを理解する。</p><div class="stats"><span class="stat">⚡ <b id="xp">0</b> XP</span><span class="stat">🏆 <b id="done">0</b> ミッション達成</span><span class="stat">🎯 <b id="accuracy">—</b> 正答率</span></div></div><div class="level"><b id="level">LEVEL 1</b><small>　ネットワーク見習い</small><div class="progress"><span id="bar"></span></div><small id="progressText">次のレベルまで 100 XP</small></div></section>
+<div class="sectionhead"><h3>🗺️ ミッションマップ</h3><small>好きなステージから挑戦</small></div>
+<div class="grid">
+<div class="card" onclick="start('subnet')"><div class="emoji">🧩</div><h4>同一ネットワーク判定</h4><p>IPとCIDRから通信相手を見極めよう。</p><div class="meta"><span>初級 · 3問</span><span>＋30 XP</span></div></div>
+<div class="card" onclick="start('route')"><div class="emoji">🧭</div><h4>ルーティング迷路</h4><p>宛先への正しい経路を選び、パケットを届けよう。</p><div class="meta"><span>初級 · 3問</span><span>＋30 XP</span></div></div>
+<div class="card" onclick="start('dns')"><div class="emoji">🔎</div><h4>DNS名前解決</h4><p>ドメイン名からIPアドレスへたどる旅。</p><div class="meta"><span>初級 · 3問</span><span>＋30 XP</span></div></div>
+<div class="card" onclick="start('firewall')"><div class="emoji">🛡️</div><h4>Firewallゲート</h4><p>通信条件を読み解き、許可か拒否か判断。</p><div class="meta"><span>初級 · 3問</span><span>＋30 XP</span></div></div>
+</div>
+<div class="main"><section class="panel" id="game"><h3>🚀 通信の旅を見てみよう</h3><p class="muted">ミッションを選ぶと、ここに問題と解説が表示されます。</p><div class="topology"><div class="node"><b>💻</b>PC<br><small>192.168.1.10</small></div><span class="arrow">→</span><div class="node"><b>🔀</b>Router</div><span class="arrow">→</span><div class="node"><b>🛡️</b>Firewall</div><span class="arrow">→</span><div class="node"><b>🌐</b>Server</div></div><p>通信は「宛先を判断 → 経路を選択 → ルールを確認 → 到達」という流れで進みます。各ステージで一つずつ攻略しよう。</p><button onclick="start('subnet')">最初のミッションへ</button></section>
+<aside class="panel"><h3>📘 学習メモ</h3><p><b>IPアドレス</b><br><small>ネットワーク上の論理的な宛先を示す住所。</small></p><p><b>ルータ</b><br><small>異なるネットワーク間でパケットを転送する。</small></p><p><b>DNS</b><br><small>ドメイン名に対応するIPアドレスを調べる仕組み。</small></p><p><b>Firewall</b><br><small>通信条件・ルールに基づき通過を制御する。</small></p><button class="secondary" onclick="resetProgress()">進捗をリセット</button></aside></div>
+<div class="footer">試作版 · 学習進捗はこのブラウザ内に保存されます（LocalStorage）。</div></div>
+<script>
+const bank={
+subnet:[
+{q:"PC-A 192.168.1.10/24 と PC-B 192.168.1.80/24。ネットワークは同じ？",a:["同じ","異なる","IPだけでは判断不能"],c:0,e:"/24 は先頭24ビットがネットワーク部。どちらも 192.168.1.0/24 です。"},
+{q:"192.168.1.10/24 と同じネットワークに属するIPは？",a:["192.168.2.10","192.168.1.240","192.168.10.10"],c:1,e:"/24では 192.168.1.0〜192.168.1.255 が同一範囲です。"},
+{q:"10.0.4.20/16 のネットワークアドレスは？",a:["10.0.4.0","10.0.0.0","10.0.4.20"],c:1,e:"/16は先頭2オクテットがネットワーク部なので 10.0.0.0/16 です。"}
+],
+route:[
+{q:"PCと宛先サーバが別IPネットワーク。PCが最初にフレームを送る相手は？",a:["宛先サーバのMAC","DNSサーバ","デフォルトゲートウェイのMAC"],c:2,e:"別ネットワーク宛は、次ホップであるデフォルトゲートウェイへLANフレームを送ります。IP宛先は最終サーバのままです。"},
+{q:"ルータが宛先 10.2.3.4 に対して最も具体的な経路を選ぶ原則は？",a:["最長一致（Longest Prefix Match）","最短IP文字列","登録順で必ず最初"],c:0,e:"一致する経路のうちプレフィックス長が最も長い（より具体的な）経路を選びます。"},
+{q:"ルーティングテーブルに 0.0.0.0/0 がある。これは？",a:["ホスト専用経路","デフォルトルート","ループバック経路"],c:1,e:"0.0.0.0/0 は他に一致する経路がない場合のデフォルトルートです。"}
+],
+dns:[
+{q:"ブラウザでドメイン名にアクセスするとき、DNSの主な役割は？",a:["通信を暗号化する","名前に対応するIPアドレスを調べる","パケットを転送する"],c:1,e:"DNSは名前と各種レコードを対応付けて問い合わせに答えます。通信経路の転送はルータの役割です。"},
+{q:"一般的な名前解決で、端末がまず利用することが多い相手は？",a:["設定されたDNSリゾルバ","宛先Webサーバへ直接DNS質問","全ルータへ一斉送信"],c:0,e:"端末は通常、ネットワーク設定で指定された再帰DNSリゾルバへ問い合わせます。"},
+{q:"DNSキャッシュに有効な回答がある場合、通常どうなる？",a:["必ずルートDNSから再検索","キャッシュの回答を利用できる","Firewallを無効化する"],c:1,e:"TTLなどの有効期間内ならキャッシュを使い、問い合わせを省略・短縮できます。"}
+],
+firewall:[
+{q:"ルールが TCP 宛先ポート443を許可。TCP/443の通信は？（他条件も一致）",a:["許可される","必ず拒否","UDP/443として扱う"],c:0,e:"TCP/443に一致し、他の条件も満たすため許可ルールに合致します。"},
+{q:"TCP/22（SSH）だけ拒否し、TCP/443を許可する設定。HTTPS通信は？",a:["拒否","許可","DNSへ転送"],c:1,e:"HTTPSは一般にTCP/443。SSHのTCP/22拒否とは別ポートです。"},
+{q:"ステートフルFirewallの一般的な特徴は？",a:["通信の状態・接続追跡を考慮する","IPアドレスをDNS名に変換する","必ず全通信を暗号化する"],c:0,e:"ステートフル機器は接続状態を追跡し、関連する戻り通信などを判断できます。"}
+]};
+let xp=+(localStorage.nqxp||0),completed=+(localStorage.nqdone||0),attempts=+(localStorage.nqat||0),correct=+(localStorage.nqcor||0),idx=0,mode='',score=0,answered=false;
+function stats(){document.getElementById('xp').textContent=xp;document.getElementById('done').textContent=completed;document.getElementById('accuracy').textContent=attempts?Math.round(correct/attempts*100)+'%':'—';let lv=Math.floor(xp/100)+1;document.getElementById('level').textContent='LEVEL '+lv;document.getElementById('bar').style.width=(xp%100)+'%';document.getElementById('progressText').textContent='次のレベルまで '+(100-xp%100)+' XP';localStorage.nqxp=xp;localStorage.nqdone=completed;localStorage.nqat=attempts;localStorage.nqcor=correct}
+function start(m){mode=m;idx=0;score=0;answered=false;render();document.getElementById('game').scrollIntoView({behavior:'smooth',block:'start'})}
+function render(){let g=document.getElementById('game'),arr=bank[mode];if(!arr){return}if(idx>=arr.length){completed++;xp+=score;stats();g.innerHTML=`<h3>🎉 ミッション完了！</h3><p>正解 ${score/10} / ${arr.length} 問 · 獲得 <b>${score} XP</b></p><p class="muted">解説を確認し、別のステージにも挑戦してみよう。</p><button onclick="start('${mode}')">もう一度挑戦</button> <button class="secondary" onclick="home()">ホーム表示</button>`;return}
+let q=arr[idx];g.innerHTML=`<div class="pill">${({subnet:'🧩 CIDR LAB',route:'🧭 ROUTING LAB',dns:'🔎 DNS LAB',firewall:'🛡️ FIREWALL LAB'})[mode]} · ${idx+1}/${arr.length}</div><h3>ミッション</h3><div class="q">${q.q}</div><div id="opts">${q.a.map((a,i)=>`<button class="option" onclick="answer(${i})">${['A','B','C'][i]}　${a}</button>`).join('')}</div><div id="fb"></div><div class="topology"><div class="node"><b>📦</b>Packet</div><span class="arrow">→</span><div class="node"><b>${mode==='dns'?'🔎':mode==='firewall'?'🛡️':mode==='route'?'🧭':'🧩'}</b>${mode==='dns'?'Resolver':mode==='firewall'?'Rule Check':mode==='route'?'Router':'Subnet'}</div><span class="arrow">→</span><div class="node"><b>🎯</b>Target</div></div><button id="next" disabled onclick="idx++;answered=false;render()">次の問題へ →</button> <button class="secondary" onclick="home()">中断</button>`}
+function answer(i){if(answered)return;answered=true;let q=bank[mode][idx],ok=i===q.c;attempts++;if(ok){correct++;score+=10}let fb=document.getElementById('fb');fb.className='feedback '+(ok?'good':'bad');fb.innerHTML=(ok?'✨ 正解！ +10 XP':'💡 惜しい！正解：'+q.a[q.c])+'<br>'+q.e;document.querySelectorAll('#opts button').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.style.borderColor='var(--green)'});document.getElementById('next').disabled=false;stats()}
+function home(){document.getElementById('game').innerHTML='<h3>🚀 通信の旅を見てみよう</h3><p class="muted">ステージを選択して再挑戦できます。</p><button onclick="start(\'subnet\')">同一ネットワーク判定へ</button>'}
+function resetProgress(){if(confirm('学習スコアと進捗をリセットしますか？')){xp=completed=attempts=correct=0;stats()}}
+stats();
+</script></body></html>
